@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ДентаЛюкс — Цифровая стоматология без боли</title>
+  <meta name="description" content="Современная стоматология: лечение под микроскопом, имплантация Straumann, виниры E-max, 3D-диагностика и рассрочка 0%. Запись онлайн." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="header-wrap">
+    <header class="header" id="header">
+      <div class="header__inner">
+        <a href="#" class="logo">
+          <span class="logo__mark">Д</span>
+          <span data-brand>ДентаЛюкс</span>
+        </a>
+        <nav class="nav" id="nav">
+          <a href="#clinic">О клинике</a>
+          <a href="#prices">Цены</a>
+          <a href="#doctors">Врачи</a>
+          <a href="#licenses">Лицензии</a>
+          <a href="#faq">Вопросы</a>
+        </nav>
+        <div class="header__actions">
+          <a class="phone-link" data-phone href="tel:+74950004567">+7 (495) 000-45-67</a>
+          <a href="#order" class="btn btn--primary btn--sm">Записаться</a>
+          <button class="burger" id="burger" aria-label="Меню">☰</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="reveal">
+          <div class="pill-badge">
+            <span class="pulse-dot"></span>
+            Бесплатная 3D-диагностика и план лечения на первом визите
+          </div>
+          <h1>Стоматология, куда <span>не страшно</span> приходить</h1>
+          <p class="hero__lead">
+            Лечение под микроскопом Zeiss, цифровая имплантация и эстетика без боли и стресса. Фиксируем стоимость в договоре до начала лечения.
+          </p>
+          <div class="hero__cta">
+            <a href="#order" class="btn btn--primary">Записаться на диагностику</a>
+            <a href="#prices" class="btn btn--ghost">Смотреть прайс</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat">
+              <strong data-count="4.9" data-decimals="1" data-suffix=" ★">4.9 ★</strong>
+              <span>Рейтинг Яндекс и 2ГИС</span>
+            </div>
+            <div class="stat">
+              <strong data-count="12000" data-suffix="+">12 000+</strong>
+              <span>Вылеченных пациентов</span>
+            </div>
+            <div class="stat">
+              <strong data-count="10" data-suffix=" лет">10 лет</strong>
+              <span>Гарантия по договору</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__stage reveal" data-delay="120">
+          <div class="hero__media">
+            <img src="hero.jpg" alt="Светлый современный кабинет стоматологической клиники" />
+          </div>
+          <div class="float-card float-card--tl">
+            <div class="float-card__ico">◎</div>
+            <div>
+              <strong>Микроскоп Zeiss</strong>
+              <span>Увеличение ×25 для точности</span>
+            </div>
+          </div>
+          <div class="float-card float-card--br">
+            <div class="float-card__ico">0%</div>
+            <div>
+              <strong>Рассрочка 0%</strong>
+              <span>На 12 месяцев без переплат</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span class="marquee__item"><span class="marquee__dot"></span>Цифровая 3D-томография</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Импланты Straumann и Osstem</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Лечение во сне под контролем анестезиолога</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Фиксированная смета в договоре</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Налоговый вычет 13% — готовим все справки</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Цифровая 3D-томография</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Импланты Straumann и Osstem</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Лечение во сне под контролем анестезиолога</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Фиксированная смета в договоре</span>
+          <span class="marquee__item"><span class="marquee__dot"></span>Налоговый вычет 13% — готовим все справки</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="clinic">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Технологии и комфорт</span>
+            <h2>Атмосфера спа, точность микрохирургии</h2>
+          </div>
+          <p>Работаем по международным протоколам: никаких «навязанных» услуг, каждый снимок и этап показываем вам на экране.</p>
+        </div>
+
+        <div class="bento">
+          <article class="bento-card bento-card--photo span-7 reveal">
+            <img src="equip.jpg" alt="Стоматологический микроскоп и цифровое оборудование" />
+            <div class="bento-card__overlay">
+              <h3>Лечение под микроскопом</h3>
+              <p>Сохраняем живые ткани зуба и спасаем даже сложные случаи, где раньше предлагали удаление.</p>
+            </div>
+          </article>
+
+          <article class="bento-card bento-card--dark span-5 reveal" data-delay="100">
+            <div class="icon-pill">✦</div>
+            <h3>Абсолютно без боли</h3>
+            <p>Двухэтапная компьютерная анестезия STA и лечение во сне. Вы не чувствуете даже момента укола.</p>
+          </article>
+
+          <article class="bento-card span-5 reveal" data-delay="60">
+            <div class="icon-pill">📋</div>
+            <h3>Честная смета до старта</h3>
+            <p>После 3D-снимка составляем подробный план с точными суммами. Цена не меняется в процессе лечения.</p>
+          </article>
+
+          <article class="bento-card bento-card--photo span-7 reveal" data-delay="140">
+            <img src="lounge.jpg" alt="Спокойная зона ожидания клиники" />
+            <div class="bento-card__overlay">
+              <h3>Без очередей и больничного запаха</h3>
+              <p>Принимаем строго по времени, угощаем свежим кофе в тихой зоне ожидания.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="prices">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Прозрачный прайс</span>
+            <h2>Честные цены без мелкого шрифта</h2>
+          </div>
+          <p>Выберите направление — нажмите «Записаться», чтобы зафиксировать стоимость и получить консультацию.</p>
+        </div>
+
+        <div class="tabs reveal">
+          <button type="button" class="tab is-active" data-tab="therapy">Терапия</button>
+          <button type="button" class="tab" data-tab="implants">Имплантация</button>
+          <button type="button" class="tab" data-tab="esthetics">Виниры и прикус</button>
+          <button type="button" class="tab" data-tab="hygiene">Гигиена и отбеливание</button>
+        </div>
+
+        <div class="price-list" id="priceList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="doctors">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">Команда врачей</span>
+            <h2>Специалисты со стажем от 9 лет</h2>
+          </div>
+          <p>Узкая специализация каждого врача: терапевт не ставит импланты, хирург не делает виниры.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="doc-card reveal">
+            <div>
+              <div class="doc-avatar">АМ</div>
+              <div class="doc-role">Главный врач · Хирург-имплантолог</div>
+              <h3>Алексей Морозов</h3>
+              <p>Стаж 14 лет. Более 3 200 установленных имплантов Straumann и Osstem. Специализация — сложная костная пластика и All-on-4.</p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" data-doc="Алексей Морозов">Записаться к врачу</button>
+          </article>
+
+          <article class="doc-card reveal" data-delay="90">
+            <div>
+              <div class="doc-avatar">ЕС</div>
+              <div class="doc-role">Стоматолог-ортопед · Эстетика</div>
+              <h3>Елена Соколова</h3>
+              <p>Стаж 11 лет. Цифровой дизайн улыбки DSD, ультратонкие керамические виниры E-max и коронки на имплантах.</p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" data-doc="Елена Соколова">Записаться к врачу</button>
+          </article>
+
+          <article class="doc-card reveal" data-delay="180">
+            <div>
+              <div class="doc-avatar">ДК</div>
+              <div class="doc-role">Терапевт-микроскопист</div>
+              <h3>Дмитрий Крылов</h3>
+              <p>Стаж 9 лет. Художественная реставрация и сложное перелечивание каналов под микроскопом Zeiss.</p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" data-doc="Дмитрий Крылов">Записаться к врачу</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="licenses" style="padding-top: 10px;">
+      <div class="container">
+        <div class="license-box reveal">
+          <div>
+            <strong>Официальная медицинская лицензия РФ</strong>
+            <span data-legal>ООО «ДентаЛюкс Клиник» · ИНН 7704000000 · ОГРН 1187746000000</span><br />
+            <span data-address>ул. Пречистенка, д. 24, стр. 1 · м. Кропоткинская</span>
+          </div>
+          <div class="license-pill">Лицензия № <span data-license>Л041-01137-77/00349210</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" style="padding-top: 20px;">
+      <div class="container">
+        <div class="section__head reveal">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h2>Частые вопросы пациентов</h2>
+          </div>
+        </div>
+        <div class="faq reveal">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger">
+              <span>Первичная консультация и 3D-снимок действительно бесплатны?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body"><div class="faq-body__inner"><p>Да, при записи с сайта осмотр, компьютерная томография и подробный план лечения в двух вариантах бюджета входят в первичный прием бесплатно.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Можно ли оформить рассрочку и налоговый вычет 13%?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body"><div class="faq-body__inner"><p>Да, доступна беспроцентная рассрочка до 12 месяцев. После лечения администратор выдает полный пакет документов для возврата 13% НДФЛ.</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span>Какая гарантия на пломбы, виниры и импланты?</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-body"><div class="faq-body__inner"><p>Гарантия фиксируется в договоре: до 5 лет на терапию и ортопедию, до 10 лет на хирургическую работу и пожизненная гарантия завода на импланты Straumann.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="order" style="padding-top: 20px;">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <span class="eyebrow" style="color:#6cc9ff;">Онлайн-запись</span>
+            <h2>Запишитесь на диагностику без очередей</h2>
+            <p>Администратор перезвонит в течение 10 минут и подберет удобное окно к нужному специалисту.</p>
+          </div>
+          <form class="form" id="orderForm">
+            <input type="text" name="name" class="input" placeholder="Ваше имя" required />
+            <input type="tel" name="phone" class="input" placeholder="+7 (999) 000-00-00" required />
+            <input type="text" name="service" id="serviceInput" class="input" placeholder="Интересующая услуга (необязательно)" />
+            <button type="submit" class="btn btn--primary">Записаться на прием</button>
+            <p class="form__note">Имеются противопоказания. Необходима консультация специалиста.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>© 2026 <span data-brand>ДентаЛюкс</span> · Демо-проект портфолио</div>
+      <a data-phone href="tel:+74950004567">+7 (495) 000-45-67</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
