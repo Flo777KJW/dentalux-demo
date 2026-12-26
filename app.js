@@ -178,12 +178,40 @@
 
   const form = document.getElementById("orderForm");
   if (form) {
+    const nameErr = document.getElementById("nameError");
+    const phoneErr = document.getElementById("phoneError");
+
+    function clearFieldError(input, errEl) {
+      input.classList.remove("is-invalid");
+      if (errEl) errEl.textContent = "";
+    }
+
+    form.name.addEventListener("input", () => clearFieldError(form.name, nameErr));
+    form.phone.addEventListener("input", () => clearFieldError(form.phone, phoneErr));
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = form.name.value.trim();
       const phone = form.phone.value.trim();
       const service = form.service.value.trim();
-      if (!phone) return;
+      const digits = phone.replace(/\D/g, "");
+
+      let valid = true;
+      if (name.length < 2) {
+        form.name.classList.add("is-invalid");
+        if (nameErr) nameErr.textContent = "Укажите имя (минимум 2 буквы).";
+        valid = false;
+      }
+      if (digits.length < 10) {
+        form.phone.classList.add("is-invalid");
+        if (phoneErr) phoneErr.textContent = "Введите корректный номер, например +7 (999) 123-45-67.";
+        valid = false;
+      }
+      if (!valid) {
+        const firstInvalid = form.querySelector(".is-invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
 
       const text = [
         `🦷 Новая запись (${cfg.brandName || "ДентаЛюкс"})`,

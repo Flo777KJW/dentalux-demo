@@ -70,7 +70,7 @@
 
         <div class="hero__stage reveal" data-delay="120">
           <div class="hero__media">
-            <img src="lounge.jpg" alt="Светлая современная зона стоматологической клиники" />
+            <img src="suite.jpg" alt="Светлый современный кабинет стоматологии с оборудованием" />
           </div>
           <div class="float-card float-card--tl">
             <div class="float-card__ico">◎</div>
@@ -191,7 +191,7 @@
         <div class="grid-3">
           <article class="doc-card reveal">
             <div>
-              <div class="doc-avatar">АМ</div>
+              <img class="doc-photo" src="doc-1.jpg" alt="Алексей Морозов — главный врач, хирург-имплантолог" />
               <div class="doc-role">Главный врач · Хирург-имплантолог</div>
               <h3>Алексей Морозов</h3>
               <p>Стаж 14 лет. Более 3 200 установленных имплантов Straumann и Osstem. Специализация — сложная костная пластика и All-on-4.</p>
@@ -201,7 +201,7 @@
 
           <article class="doc-card reveal" data-delay="90">
             <div>
-              <div class="doc-avatar">ЕС</div>
+              <img class="doc-photo" src="doc-2.jpg" alt="Елена Соколова — стоматолог-ортопед" />
               <div class="doc-role">Стоматолог-ортопед · Эстетика</div>
               <h3>Елена Соколова</h3>
               <p>Стаж 11 лет. Цифровой дизайн улыбки DSD, ультратонкие керамические виниры E-max и коронки на имплантах.</p>
@@ -211,7 +211,7 @@
 
           <article class="doc-card reveal" data-delay="180">
             <div>
-              <div class="doc-avatar">ДК</div>
+              <img class="doc-photo" src="doc-3.jpg" alt="Дмитрий Крылов — терапевт-микроскопист" />
               <div class="doc-role">Терапевт-микроскопист</div>
               <h3>Дмитрий Крылов</h3>
               <p>Стаж 9 лет. Художественная реставрация и сложное перелечивание каналов под микроскопом Zeiss.</p>
@@ -277,10 +277,21 @@
             <h2>Запишитесь на диагностику без очередей</h2>
             <p>Администратор перезвонит в течение 10 минут и подберет удобное окно к нужному специалисту.</p>
           </div>
-          <form class="form" id="orderForm">
-            <input type="text" name="name" class="input" placeholder="Ваше имя" required />
-            <input type="tel" name="phone" class="input" placeholder="+7 (999) 000-00-00" required />
-            <input type="text" name="service" id="serviceInput" class="input" placeholder="Интересующая услуга (необязательно)" />
+          <form class="form" id="orderForm" novalidate>
+            <div class="field">
+              <label for="orderName" class="field__label">Ваше имя *</label>
+              <input type="text" id="orderName" name="name" class="input" placeholder="Например, Дмитрий" autocomplete="name" required />
+              <span class="field__error" id="nameError" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="orderPhone" class="field__label">Телефон для связи *</label>
+              <input type="tel" id="orderPhone" name="phone" class="input" placeholder="+7 (999) 123-45-67" autocomplete="tel" required />
+              <span class="field__error" id="phoneError" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="serviceInput" class="field__label">Услуга или врач (необязательно)</label>
+              <input type="text" name="service" id="serviceInput" class="input" placeholder="Например, консультация + 3D-снимок" />
+            </div>
             <button type="submit" class="btn btn--primary">Записаться на прием</button>
             <p class="form__note">Имеются противопоказания. Необходима консультация специалиста.</p>
           </form>
