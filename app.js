@@ -300,7 +300,7 @@
           if (!res.ok) throw new Error("Telegram error");
           showToast("Запись получена! Администратор свяжется в течение 10 минут.");
         } else {
-          showToast("Демо-режим: заявка принята! Подключите telegramBotToken в config.js для отправки в Telegram.");
+          showToast("Демо-режим: так срабатывает форма записи. На вашем сайте заявки будут приходить в Telegram или на почту.");
         }
         form.reset();
       } catch (err) {
