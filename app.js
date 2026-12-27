@@ -21,6 +21,7 @@
   // Scroll progress & header
   const progressBar = document.getElementById("scrollProgress");
   const header = document.getElementById("header");
+  const headerWrap = document.getElementById("headerWrap");
   function onScroll() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -28,6 +29,7 @@
       progressBar.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
     }
     if (header) header.classList.toggle("is-scrolled", scrollTop > 20);
+    if (headerWrap) headerWrap.classList.toggle("is-scrolled", scrollTop > 20);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
@@ -36,10 +38,30 @@
   const burger = document.getElementById("burger");
   const nav = document.getElementById("nav");
   if (burger && nav) {
-    burger.addEventListener("click", () => nav.classList.toggle("is-open"));
+    burger.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      burger.classList.toggle("is-open", open);
+      burger.setAttribute("aria-expanded", String(open));
+    });
     nav.querySelectorAll("a").forEach((a) =>
-      a.addEventListener("click", () => nav.classList.remove("is-open"))
+      a.addEventListener("click", () => {
+        nav.classList.remove("is-open");
+        burger.classList.remove("is-open");
+        burger.setAttribute("aria-expanded", "false");
+      })
     );
+  }
+
+  // Spotlight glow on dark cards
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduceMotion && window.matchMedia("(pointer: fine)").matches) {
+    document.querySelectorAll(".spotlight").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
   }
 
   // Scroll reveal
@@ -53,12 +75,31 @@
         }
       });
     },
-    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
   );
   document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
 
+  // Active nav link highlight
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".nav a[href^='#']");
+  if (sections.length && navLinks.length) {
+    const secObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((link) => {
+              link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((s) => secObs.observe(s));
+  }
+
   // Animated counters
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const counterObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -131,14 +172,14 @@
     priceList.innerHTML = items
       .map(
         (item, i) => `
-      <div class="price-row" style="animation-delay:${i * 50}ms">
+      <div class="price-row" style="animation-delay:${i * 55}ms">
         <div class="price-row__info">
           <strong>${item.title}</strong>
           <span>${item.sub}</span>
         </div>
         <div class="price-row__right">
           <span class="price-tag">${item.price}</span>
-          <button type="button" class="btn btn--primary btn--sm" data-pick="${item.title.replace(/"/g, "&quot;")}">Записаться</button>
+          <button type="button" class="btn btn--gold btn--sm" data-pick="${item.title.replace(/"/g, "&quot;")}">Записаться</button>
         </div>
       </div>`
       )
@@ -151,8 +192,12 @@
 
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab").forEach((b) => b.classList.remove("is-active"));
+      document.querySelectorAll(".tab").forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-selected", "false");
+      });
       btn.classList.add("is-active");
+      btn.setAttribute("aria-selected", "true");
       renderPrices(btn.dataset.tab);
     });
   });
@@ -167,8 +212,15 @@
     btn.addEventListener("click", () => {
       const item = btn.closest(".faq-item");
       const wasOpen = item.classList.contains("is-open");
-      document.querySelectorAll(".faq-item").forEach((i) => i.classList.remove("is-open"));
-      if (!wasOpen) item.classList.add("is-open");
+      document.querySelectorAll(".faq-item").forEach((i) => {
+        i.classList.remove("is-open");
+        const t = i.querySelector(".faq-trigger");
+        if (t) t.setAttribute("aria-expanded", "false");
+      });
+      if (!wasOpen) {
+        item.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
     });
   });
 
@@ -218,7 +270,6 @@
         const firstInvalid = form.querySelector(".is-invalid");
         if (firstInvalid) {
           const targetEl = firstInvalid.closest(".field") || firstInvalid;
-          const headerWrap = document.querySelector(".header-wrap");
           const offset = (headerWrap ? headerWrap.offsetHeight : 76) + 24;
           const top = targetEl.getBoundingClientRect().top + window.scrollY - offset;
           window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
@@ -228,7 +279,7 @@
       }
 
       const text = [
-        `🦷 Новая запись (${cfg.brandName || "ДентаЛюкс"})`,
+        `Новая запись (${cfg.brandName || "ДентаЛюкс"})`,
         `Пациент: ${name || "Не указано"}`,
         `Телефон: ${phone}`,
         `Услуга: ${service || "Консультация + 3D-диагностика"}`

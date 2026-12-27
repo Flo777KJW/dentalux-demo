@@ -7,20 +7,20 @@
   <meta name="description" content="Современная стоматология: лечение под микроскопом, имплантация Straumann, виниры E-max, 3D-диагностика и рассрочка 0%. Запись онлайн." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <div class="header-wrap">
+  <div class="header-wrap" id="headerWrap">
     <header class="header" id="header">
       <div class="header__inner">
         <a href="#" class="logo">
           <span class="logo__mark">Д</span>
           <span data-brand>ДентаЛюкс</span>
         </a>
-        <nav class="nav" id="nav">
+        <nav class="nav" id="nav" aria-label="Основная навигация">
           <a href="#clinic">О клинике</a>
           <a href="#prices">Цены</a>
           <a href="#doctors">Врачи</a>
@@ -30,7 +30,9 @@
         <div class="header__actions">
           <a class="phone-link" data-phone href="tel:+74950004567">+7 (495) 000-45-67</a>
           <a href="#order" class="btn btn--primary btn--sm">Записаться</a>
-          <button class="burger" id="burger" aria-label="Меню">☰</button>
+          <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+            <span></span><span></span>
+          </button>
         </div>
       </div>
     </header>
@@ -39,20 +41,25 @@
   <main>
     <section class="hero">
       <div class="container hero__grid">
-        <div class="reveal">
-          <div class="pill-badge">
+        <div class="hero__content">
+          <div class="pill-badge hero-anim" style="--d:0ms">
             <span class="pulse-dot"></span>
             Бесплатная 3D-диагностика и план лечения на первом визите
           </div>
-          <h1>Стоматология, куда <span>не страшно</span> приходить</h1>
-          <p class="hero__lead">
+          <h1 class="hero-anim" style="--d:90ms">
+            Стоматология, куда <span class="serif-accent">не страшно</span> приходить
+          </h1>
+          <p class="hero__lead hero-anim" style="--d:170ms">
             Лечение под микроскопом Zeiss, цифровая имплантация и эстетика без боли и стресса. Фиксируем стоимость в договоре до начала лечения.
           </p>
-          <div class="hero__cta">
-            <a href="#order" class="btn btn--primary">Записаться на диагностику</a>
-            <a href="#prices" class="btn btn--ghost">Смотреть прайс</a>
+          <div class="hero__cta hero-anim" style="--d:240ms">
+            <a href="#order" class="btn btn--primary btn--lg">
+              <span>Записаться на диагностику</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9m0 0-3.5-3.5M12.5 8 9 11.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#prices" class="btn btn--ghost btn--lg">Смотреть прайс</a>
           </div>
-          <div class="hero__stats">
+          <div class="hero__stats hero-anim" style="--d:320ms">
             <div class="stat">
               <strong data-count="4.9" data-decimals="1" data-suffix=" ★">4.9 ★</strong>
               <span>Рейтинг Яндекс и 2ГИС</span>
@@ -68,15 +75,15 @@
           </div>
         </div>
 
-        <div class="hero__stage reveal" data-delay="120">
-          <div class="hero__media">
+        <div class="hero__stage hero-anim" style="--d:160ms">
+          <div class="hero__media" id="heroMedia">
             <img src="suite.jpg" alt="Светлый современный кабинет стоматологии с оборудованием" />
           </div>
           <div class="float-card float-card--tl">
-            <div class="float-card__ico">◎</div>
+            <div class="float-card__ico">×25</div>
             <div>
               <strong>Микроскоп Zeiss</strong>
-              <span>Увеличение ×25 для точности</span>
+              <span>Точность до 0.02 мм</span>
             </div>
           </div>
           <div class="float-card float-card--br">
@@ -116,11 +123,10 @@
         </div>
 
         <div class="bento">
-          <article class="bento-card bento-card--tech span-7 reveal">
+          <article class="bento-card bento-card--tech spotlight span-7 reveal">
             <div class="tech-visual">
-              <div class="tech-grid-bg"></div>
               <div class="tech-hud">
-                <div class="tech-chip"><span class="pulse-dot"></span>3D-скан · Активно</div>
+                <div class="tech-chip"><span class="pulse-dot"></span>Цифровой протокол клиники</div>
                 <div class="tech-metrics">
                   <div><strong>×25</strong><span>Увеличение Zeiss</span></div>
                   <div><strong>0.02 мм</strong><span>Точность посадки</span></div>
@@ -134,20 +140,20 @@
             </div>
           </article>
 
-          <article class="bento-card bento-card--dark span-5 reveal" data-delay="100">
+          <article class="bento-card bento-card--dark spotlight span-5 reveal" data-delay="90">
             <div class="icon-pill">✦</div>
             <h3>Абсолютно без боли</h3>
             <p>Двухэтапная компьютерная анестезия STA и лечение во сне. Вы не чувствуете даже момента укола.</p>
           </article>
 
           <article class="bento-card span-5 reveal" data-delay="60">
-            <div class="icon-pill">📋</div>
+            <div class="icon-pill">№</div>
             <h3>Честная смета до старта</h3>
             <p>После 3D-снимка составляем подробный план с точными суммами. Цена не меняется в процессе лечения.</p>
           </article>
 
-          <article class="bento-card bento-card--photo span-7 reveal" data-delay="140">
-            <img src="lounge.jpg" alt="Спокойная зона ожидания клиники" />
+          <article class="bento-card bento-card--photo span-7 reveal" data-delay="130">
+            <img src="lounge.jpg" alt="Спокойная зона ожидания клиники" loading="lazy" />
             <div class="bento-card__overlay">
               <h3>Без очередей и больничного запаха</h3>
               <p>Принимаем строго по времени, угощаем свежим кофе в тихой зоне ожидания.</p>
@@ -167,11 +173,11 @@
           <p>Выберите направление — нажмите «Записаться», чтобы зафиксировать стоимость и получить консультацию.</p>
         </div>
 
-        <div class="tabs reveal">
-          <button type="button" class="tab is-active" data-tab="therapy">Терапия</button>
-          <button type="button" class="tab" data-tab="implants">Имплантация</button>
-          <button type="button" class="tab" data-tab="esthetics">Виниры и прикус</button>
-          <button type="button" class="tab" data-tab="hygiene">Гигиена и отбеливание</button>
+        <div class="tabs reveal" role="tablist" aria-label="Направления лечения">
+          <button type="button" class="tab is-active" data-tab="therapy" role="tab" aria-selected="true">Терапия</button>
+          <button type="button" class="tab" data-tab="implants" role="tab" aria-selected="false">Имплантация</button>
+          <button type="button" class="tab" data-tab="esthetics" role="tab" aria-selected="false">Виниры и прикус</button>
+          <button type="button" class="tab" data-tab="hygiene" role="tab" aria-selected="false">Гигиена и отбеливание</button>
         </div>
 
         <div class="price-list" id="priceList"></div>
@@ -191,30 +197,39 @@
         <div class="grid-3">
           <article class="doc-card reveal">
             <div>
-              <img class="doc-photo" src="doc-1.jpg" alt="Алексей Морозов — главный врач, хирург-имплантолог" />
+              <div class="doc-top">
+                <img class="doc-photo" src="doc-1.jpg" alt="Алексей Морозов — главный врач, хирург-имплантолог" loading="lazy" />
+                <span class="doc-exp">Стаж 14 лет</span>
+              </div>
               <div class="doc-role">Главный врач · Хирург-имплантолог</div>
               <h3>Алексей Морозов</h3>
-              <p>Стаж 14 лет. Более 3 200 установленных имплантов Straumann и Osstem. Специализация — сложная костная пластика и All-on-4.</p>
+              <p>Более 3 200 установленных имплантов Straumann и Osstem. Специализация — сложная костная пластика и All-on-4.</p>
             </div>
             <button type="button" class="btn btn--ghost btn--sm" data-doc="Алексей Морозов">Записаться к врачу</button>
           </article>
 
           <article class="doc-card reveal" data-delay="90">
             <div>
-              <img class="doc-photo" src="doc-2.jpg" alt="Елена Соколова — стоматолог-ортопед" />
+              <div class="doc-top">
+                <img class="doc-photo" src="doc-2.jpg" alt="Елена Соколова — стоматолог-ортопед" loading="lazy" />
+                <span class="doc-exp">Стаж 11 лет</span>
+              </div>
               <div class="doc-role">Стоматолог-ортопед · Эстетика</div>
               <h3>Елена Соколова</h3>
-              <p>Стаж 11 лет. Цифровой дизайн улыбки DSD, ультратонкие керамические виниры E-max и коронки на имплантах.</p>
+              <p>Цифровой дизайн улыбки DSD, ультратонкие керамические виниры E-max и коронки на имплантах.</p>
             </div>
             <button type="button" class="btn btn--ghost btn--sm" data-doc="Елена Соколова">Записаться к врачу</button>
           </article>
 
           <article class="doc-card reveal" data-delay="180">
             <div>
-              <img class="doc-photo" src="doc-3.jpg" alt="Дмитрий Крылов — терапевт-микроскопист" />
+              <div class="doc-top">
+                <img class="doc-photo" src="doc-3.jpg" alt="Дмитрий Крылов — терапевт-микроскопист" loading="lazy" />
+                <span class="doc-exp">Стаж 9 лет</span>
+              </div>
               <div class="doc-role">Терапевт-микроскопист</div>
               <h3>Дмитрий Крылов</h3>
-              <p>Стаж 9 лет. Художественная реставрация и сложное перелечивание каналов под микроскопом Zeiss.</p>
+              <p>Художественная реставрация и сложное перелечивание каналов под микроскопом Zeiss.</p>
             </div>
             <button type="button" class="btn btn--ghost btn--sm" data-doc="Дмитрий Крылов">Записаться к врачу</button>
           </article>
@@ -222,7 +237,7 @@
       </div>
     </section>
 
-    <section class="section" id="licenses" style="padding-top: 10px;">
+    <section class="section section--tight" id="licenses">
       <div class="container">
         <div class="license-box reveal">
           <div>
@@ -235,7 +250,7 @@
       </div>
     </section>
 
-    <section class="section" id="faq" style="padding-top: 20px;">
+    <section class="section section--tight" id="faq">
       <div class="container">
         <div class="section__head reveal">
           <div>
@@ -245,21 +260,21 @@
         </div>
         <div class="faq reveal">
           <div class="faq-item is-open">
-            <button type="button" class="faq-trigger">
+            <button type="button" class="faq-trigger" aria-expanded="true">
               <span>Первичная консультация и 3D-снимок действительно бесплатны?</span>
               <span class="faq-plus">+</span>
             </button>
             <div class="faq-body"><div class="faq-body__inner"><p>Да, при записи с сайта осмотр, компьютерная томография и подробный план лечения в двух вариантах бюджета входят в первичный прием бесплатно.</p></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-trigger">
+            <button type="button" class="faq-trigger" aria-expanded="false">
               <span>Можно ли оформить рассрочку и налоговый вычет 13%?</span>
               <span class="faq-plus">+</span>
             </button>
             <div class="faq-body"><div class="faq-body__inner"><p>Да, доступна беспроцентная рассрочка до 12 месяцев. После лечения администратор выдает полный пакет документов для возврата 13% НДФЛ.</p></div></div>
           </div>
           <div class="faq-item">
-            <button type="button" class="faq-trigger">
+            <button type="button" class="faq-trigger" aria-expanded="false">
               <span>Какая гарантия на пломбы, виниры и импланты?</span>
               <span class="faq-plus">+</span>
             </button>
@@ -269,11 +284,11 @@
       </div>
     </section>
 
-    <section class="section" id="order" style="padding-top: 20px;">
+    <section class="section section--tight" id="order">
       <div class="container">
-        <div class="cta-box reveal">
+        <div class="cta-box spotlight reveal">
           <div>
-            <span class="eyebrow" style="color:#6cc9ff;">Онлайн-запись</span>
+            <span class="eyebrow eyebrow--gold">Онлайн-запись</span>
             <h2>Запишитесь на диагностику без очередей</h2>
             <p>Администратор перезвонит в течение 10 минут и подберет удобное окно к нужному специалисту.</p>
           </div>
@@ -292,7 +307,7 @@
               <label for="serviceInput" class="field__label">Услуга или врач (необязательно)</label>
               <input type="text" name="service" id="serviceInput" class="input" placeholder="Например, консультация + 3D-снимок" />
             </div>
-            <button type="submit" class="btn btn--primary">Записаться на прием</button>
+            <button type="submit" class="btn btn--gold">Записаться на прием</button>
             <p class="form__note">Имеются противопоказания. Необходима консультация специалиста.</p>
           </form>
         </div>
